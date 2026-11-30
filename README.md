@@ -1,134 +1,353 @@
 <div align="center">
 
-<img src="docs/logo.svg" width="96" alt="WareTwin logo" />
+<img src="docs/logo.svg" width="110" alt="WareTwin Logo" />
 
 # WareTwin
 
-**AI Autonomous Warehouse Digital Twin**
+### AI Autonomous Warehouse Digital Twin
 
-*A browser-native digital twin for simulating autonomous robot fleets, operational events, AI-driven decisions and what-if scenarios — before real-world deployment.*
+**A Browser-Native 3D Digital Twin for Autonomous Robot Fleets, Intelligent Warehouse Operations, AI-Driven Decisions and What-if Simulations.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/WayneChou-bot/WareTwin/ci.yml?branch=main&label=CI&logo=github)](../../actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
-[![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)](https://react.dev)
-[![Three.js](https://img.shields.io/badge/Three.js-R3F-000?logo=three.js&logoColor=white)](https://docs.pmnd.rs/react-three-fiber)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Python](https://img.shields.io/badge/Python-3.11-3776ab?logo=python&logoColor=white)](https://python.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://typescriptlang.org)
+<br/>
 
-[**Live demo**](https://ware-twin.vercel.app) · [Architecture](#-architecture) · [繁體中文](README.zh-TW.md)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
+[![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org)
+[![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white)](https://openai.com)
 
-<img src="docs/demo.gif" width="880" alt="WareTwin demo: 20 AMRs running, compound failure injected, VLM detects a human, Copilot explains the throughput drop" />
+<br/>
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/pavankumar0348)
+[![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com)
+
+<br/>
+
+[![CI](https://img.shields.io/github/actions/workflow/status/pavankumar0348/WareTwin/ci.yml?branch=main&label=CI&logo=github)](https://github.com/pavankumar0348/WareTwin/actions)
+
+<br/>
+
+[Project Repository](https://github.com/pavankumar0348/WareTwin) · [Architecture](#-architecture) · [Quick Start](#-quick-start) · [Traditional Chinese](README.zh-TW.md)
 
 </div>
 
 ---
 
-## ✨ What it does
+## 📊 Project Architecture and Workflow Diagrams
 
-WareTwin is a real-time **3D digital twin** of a 100 × 70 m warehouse with **20 autonomous mobile robots**, four zones, conveyors, packing stations, chargers and virtual CCTV. A deterministic simulation engine drives every robot through a full state machine (pick → transport → deliver, low-battery hand-off, obstacle re-planning); a Fleet Manager assigns tasks with **explainable scoring**; an AI layer watches the same state to **explain**, **perceive** and **predict**.
+### 1. System Architecture
 
-It runs on a laptop with an integrated GPU — no RTX, no ROS, no cloud required.
+<img src="docs/images/01-system-architecture.png" width="100%" alt="WareTwin System Architecture" />
 
-| | |
+### 2. End-to-End Workflow
+
+<img src="docs/images/02-end-to-end-workflow.png" width="100%" alt="WareTwin End-to-End Workflow" />
+
+### 3. Robot Lifecycle and Decision-Making
+
+<img src="docs/images/03-robot-lifecycle.png" width="100%" alt="Robot Lifecycle and Decision-Making" />
+
+### 4. AI Intelligence and Perception Architecture
+
+<img src="docs/images/04-ai-intelligence.png" width="100%" alt="AI Intelligence and Perception Architecture" />
+
+### 5. Project Execution and Data Flow
+
+<img src="docs/images/05-project-execution.png" width="100%" alt="Project Execution and Data Flow" />
+
+---
+
+<div align="center">
+
+<img src="docs/demo.gif" width="90%" alt="WareTwin demonstration showing autonomous mobile robots, warehouse operations and AI features" />
+
+</div>
+
+---
+
+## ✨ What It Does
+
+WareTwin is a real-time **3D digital twin** of a 100 × 70 m warehouse with **20 autonomous mobile robots**, four zones, conveyors, packing stations, chargers and virtual CCTV.
+
+A deterministic simulation engine drives every robot through a full state machine:
+
+- Pick
+- Transport
+- Deliver
+- Low-battery task hand-off
+- Obstacle detection and replanning
+
+A Fleet Manager assigns tasks using **explainable scoring**, while an AI layer observes the same warehouse state to explain, perceive and predict operational behaviour.
+
+It runs on a laptop with an integrated GPU — no dedicated RTX GPU, ROS installation or cloud infrastructure is required for local operation.
+
+| Capability | Description |
 |---|---|
-| 🏭 **3D Digital Twin** | React Three Fiber scene from a single `warehouse_layout.json`: instanced racks, AMRs with live A* paths, zone overlays, virtual CCTV, map / traffic / heatmap views. Quality tiers for integrated GPUs. |
-| 🤖 **Robot fleet simulation** | Deterministic 100 ms tick engine: FSM, 8-direction A* on a traffic-weighted grid, cell reservation with deadlock breakers, battery model with charger scheduling, conveyors that actually bottleneck stations. |
-| 🧠 **Explainable Fleet Manager** | Every assignment shows the selected robot's reasons (distance, battery, workload, congestion, health) and why each rejected candidate lost. |
-| ⚡ **Scenario injection** | Robot failure, low battery, conveyor stop, human intrusion (zone block + re-route), traffic congestion, camera outage, demand burst — one click each, all reversible. |
-| 🔮 **What-if simulation** | Clone the live twin, inject, run 1–10 min, compare 12 metrics against a baseline with the same random seed. Optionally replay across up to 5 seeds for a multi-seed range (min/median/max per KPI — the model's internal variability, not a statistical prediction interval), and diff the two event streams tick by tick to pinpoint the first divergence. The live system is never touched. |
-| 💬 **AI Operations Copilot** | Ask "Why is throughput dropping?" — the answer is grounded in the live state and cites robots / tasks / events you can click. LLM optional (see [AI modes](#-ai-modes)). |
-| 🏢 **Multi-floor & freight lifts** | A steel-framed mezzanine (thick slab, beams, columns, railings) with its own racks, zone, cameras and nav grid. Two freight lifts run a full backend-authoritative state machine — reservation, FIFO queues, sliding gates with safety interlocks (never moves with a gate open), smoothstep platform motion the robot rides on, cooldown, faults with automatic re-routing to the other lift. Robots go Queue → Board → Ride → Alight → Re-plan; floors change only inside that flow. |
-| 📡 **On-robot perception** | Each AMR carries a virtual 270° / 4 m LiDAR: it sees other robots and people (with line-of-sight occlusion by racks), slows down and holds distance instead of relying on grid reservations alone, and reports `CLEAR / SLOWING / STOPPED` plus the obstacles it sees — visualised as a sensor fan in 3D. |
-| 👁️ **VLM perception** | Send a virtual CCTV frame to a vision model → `{event, severity, bbox, confidence}` drawn on the feed. |
-| 🔌 **Real-time sync** | FastAPI + WebSocket: one `FULL` state, then per-tick `PATCH` diffs (~12 KB/s). If the backend is unreachable the browser falls back to a built-in TypeScript engine and keeps running. |
-| 📜 **Audit log & KPI** | Every event persisted to SQLite with filters and CSV/JSON export; throughput, utilization, on-time rate, wait time, congestion, energy. |
+| 🏭 **3D Digital Twin** | React Three Fiber scene from a single `warehouse_layout.json`: instanced racks, AMRs with live A* paths, zone overlays, virtual CCTV, map, traffic and heatmap views. Quality tiers for integrated GPUs. |
+| 🤖 **Robot Fleet Simulation** | Deterministic 100 ms tick engine: FSM, 8-direction A* on a traffic-weighted grid, cell reservation with deadlock breakers, battery model with charger scheduling and conveyor bottlenecks. |
+| 🧠 **Explainable Fleet Manager** | Every assignment shows the selected robot's reasons, including distance, battery, workload, congestion and health, as well as why rejected candidates lost. |
+| ⚡ **Scenario Injection** | Robot failure, low battery, conveyor stop, human intrusion, traffic congestion, camera outage and demand burst. Each scenario can be reversed. |
+| 🔮 **What-if Simulation** | Clone the live twin, inject a scenario, run for 1–10 minutes and compare 12 metrics against a baseline using the same random seed. Supports up to five seeds and event-stream comparison. |
+| 💬 **AI Operations Copilot** | Answers questions about warehouse operations using live state and references to robots, tasks and events. LLM integration is optional. |
+| 🏢 **Multi-floor and Freight Lifts** | A mezzanine floor with its own racks, zone, cameras and navigation grid. Two freight lifts support reservations, FIFO queues, safety interlocks, platform movement, cooldown, faults and automatic rerouting. |
+| 📡 **On-robot Perception** | Each AMR carries a virtual 270° / 4 m LiDAR that detects robots and people, handles line-of-sight occlusion and reports `CLEAR`, `SLOWING` or `STOPPED`. |
+| 👁️ **VLM Perception** | Sends a virtual CCTV frame to a vision model and displays detected events, severity, bounding boxes and confidence. |
+| 🔌 **Real-time Synchronisation** | FastAPI and WebSocket communication using an initial `FULL` state followed by per-tick `PATCH` updates. The browser can fall back to its built-in TypeScript engine. |
+| 📜 **Audit Log and KPI** | Events are persisted to SQLite with filters and CSV/JSON export. Tracks throughput, utilisation, on-time rate, waiting time, congestion and energy. |
 
-## 🚀 Quick start
+## 🚀 Quick Start
 
-**Prerequisites:** Node 18+, Python 3.11 (conda or venv).
+**Prerequisites:**
+
+- Node.js 18+
+- Python 3.11
+- Conda or Python virtual environment
+- Git
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/WayneChou-bot/WareTwin.git && cd WareTwin
-
-# backend
-cd backend
-conda create -n waretwin python=3.11 -y && conda activate waretwin   # or: python -m venv .venv
-pip install -r requirements-dev.txt   # runtime + pytest/httpx (requirements.lock = fully pinned, used by Render/Docker)
-uvicorn app.main:app --reload --port 8000
-
-# frontend (new terminal)
-cd frontend
-npm install
-npm run dev          # → http://localhost:5173
+git clone https://github.com/pavankumar0348/WareTwin.git
+cd WareTwin
 ```
 
-The top bar shows a blue **BACKEND** badge when the browser is connected to the Python engine, or an orange **LOCAL** badge when it is running the built-in fallback engine. On Windows, `dev.ps1` starts both.
+### 2. Start the Backend
 
-Try injecting scenarios from the ⚡ panel — from normal operation to a compound failure handled end-to-end.
+```bash
+cd backend
 
-## 🧩 AI modes
+conda create -n waretwin python=3.11 -y
+conda activate waretwin
 
-The AI layer never needs a key to run. Set `OPENAI_API_KEY` in `backend/.env` (see `.env.example`) to switch from demo mode to live models:
+pip install -r requirements-dev.txt
 
-| | Demo mode (default, no key) | LLM mode |
+uvicorn app.main:app --reload --port 8000
+```
+
+Alternatively, create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+### 3. Start the Frontend
+
+Open a new terminal from the project root:
+
+```bash
+cd frontend
+
+npm install
+npm run dev
+```
+
+The frontend will normally be available at:
+
+`http://localhost:5173`
+
+The backend API runs at:
+
+`http://localhost:8000`
+
+On Windows, `dev.ps1` can start both services.
+
+The top bar displays:
+
+- **BACKEND** — Connected to the Python simulation engine.
+- **LOCAL** — Running the built-in TypeScript fallback engine.
+
+Try injecting scenarios from the ⚡ panel to experience warehouse failures and recovery.
+
+## 🧩 AI Modes
+
+The AI layer can run without an API key.
+
+Set `OPENAI_API_KEY` in `backend/.env` to switch from demo mode to live models.
+
+| Component | Demo Mode | Live AI Mode |
 |---|---|---|
-| Copilot | Rule-based analysis of the live state (throughput, congestion, assignment, failure risk, improvement), with citations | `gpt-4o-mini`, JSON-schema output, citations restricted to ids present in the snapshot |
-| VLM | Simulated perception from ground truth (`sim` tag) | Vision model on the actual CCTV frame |
-| What-if recommendation | Templated two-liner from the deltas | LLM two-liner |
+| Copilot | Rule-based analysis of live warehouse state | `gpt-4o-mini` with structured JSON output and snapshot-grounded citations |
+| VLM | Simulated perception using ground-truth data (`sim` tag) | Vision model analysing the actual CCTV frame |
+| What-if Recommendation | Template-based recommendations from simulation results | LLM-generated recommendations |
 
-The public demo runs in demo mode on purpose: it is fully functional and cannot run up an API bill.
+The public demo runs in demo mode to avoid requiring an external API key.
 
 ## 🏗 Architecture
 
-<img src="docs/architecture.svg" width="100%" alt="Architecture: browser (R3F twin, UI, store, local fallback engine) ↔ WebSocket ↔ FastAPI (SimEngine, What-if, AI, Twin State, SQLite)" />
+<img src="docs/architecture.svg" width="100%" alt="WareTwin Architecture showing browser, React Three Fiber, WebSocket and FastAPI components" />
 
-The **Twin State** is the single contract — `frontend/src/schema/twin_state.ts` ≡ `backend/app/schema.py` (Pydantic). Both engines share the same PRNG bit-for-bit, so the task stream and assignments are identical; What-if runs on the backend by deep-cloning the engine (state + FSM runtime + RNG).
+The **Twin State** is the shared data contract between the frontend and backend:
 
-```
+- Frontend: `frontend/src/schema/twin_state.ts`
+- Backend: `backend/app/schema.py`
+
+Both simulation engines are designed to share matching deterministic state and random-number behaviour.
+
+What-if simulations run on the backend by cloning the simulation engine, including its state, runtime and random-number generator.
+
+## 📁 Repository Structure
+
+```text
 WareTwin/
-├── frontend/        React 18 · TypeScript · Vite · React Three Fiber · zustand
-│   └── src/simulation/   TypeScript engine (local fallback)
-├── backend/         FastAPI · Pydantic v2 · asyncio · SQLite
-│   └── app/sim/          Python engine · A* · What-if
-│   └── app/ai/           Copilot · VLM
-├── docs/            schema · layout generator
-└── dev.ps1
+│
+├── frontend/
+│   ├── src/
+│   │   ├── schema/
+│   │   ├── simulation/
+│   │   ├── components/
+│   │   └── services/
+│   └── README.md
+│
+├── backend/
+│   └── app/
+│       ├── sim/
+│       ├── ai/
+│       └── schema.py
+│
+├── docs/
+│   ├── images/
+│   │   ├── 01-system-architecture.png
+│   │   ├── 02-end-to-end-workflow.png
+│   │   ├── 03-robot-lifecycle.png
+│   │   ├── 04-ai-intelligence.png
+│   │   └── 05-project-execution.png
+│   ├── architecture.svg
+│   └── demo.gif
+│
+├── dev.ps1
+└── README.md
 ```
 
 ## 🧪 Tests
 
+### Backend Tests
+
 ```bash
-cd backend && python -m pytest -q      # 52 tests: PRNG parity, A*, 20-min stress (no collisions < 0.5 m), determinism, lifts,
-                                        #           low battery, intrusion, gridlock-free compound failure, WS/REST, AI, What-if
-cd frontend && npm test                 # 32 tests: same engine contract in TypeScript
+cd backend
+python -m pytest -q
 ```
+
+The original project documentation reports 52 backend tests covering areas such as:
+
+- PRNG parity
+- A* pathfinding
+- 20-minute simulation stress tests
+- Deterministic behaviour
+- Freight lifts
+- Low-battery transitions
+- Human intrusion
+- Compound failure handling
+- WebSocket and REST
+- AI and What-if functionality
+
+### Frontend Tests
+
+```bash
+cd frontend
+npm test
+```
+
+The original project documentation reports 32 frontend tests covering the TypeScript simulation engine.
+
+Run the commands above to verify the current results in your local checkout.
 
 ## ☁️ Deployment
 
-Frontend is static (Vercel / GitHub Pages); backend is a long-running WebSocket service (Render / Fly.io / any container — not serverless). `backend/render.yaml`, `Dockerfile`, `fly.toml` and `frontend/vercel.json` are included; set `VITE_WS_URL=wss://…/ws` on the frontend and `TWIN_CORS_ORIGINS` on the backend. Details in [`frontend/README.md`](frontend/README.md#部署).
+The frontend is a static application and can be deployed using Vercel or GitHub Pages.
 
-## 🔒 Running it in public
+The backend requires a long-running WebSocket-compatible service. It is not designed for serverless deployment.
 
-The hosted demo is deliberately a **single shared simulation** — every visitor sees the same warehouse and can inject the same failures, which is the point of the demo. To keep that safe the backend ships with a small guard layer (`backend/app/guard.py`):
+### Backend Deployment
 
-| Guard | Default |
+Supported deployment options include:
+
+- Render
+- Fly.io
+- Railway
+- Cloud Run
+
+Relevant files:
+
+- `backend/render.yaml`
+- `backend/Dockerfile`
+- `backend/fly.toml`
+
+Configure `TWIN_CORS_ORIGINS` with the frontend domain.
+
+### Frontend Deployment
+
+The frontend can be deployed using Vercel.
+
+1. Import the GitHub repository.
+2. Set the Root Directory to `frontend`.
+3. Configure the environment variable:
+
+```env
+VITE_WS_URL=wss://your-backend-domain.onrender.com/ws
+```
+
+Use `wss://` for secure WebSocket connections on HTTPS websites.
+
+The frontend configuration includes `frontend/vercel.json`.
+
+## 🔒 Running It in Public
+
+The hosted demo is designed as a shared simulation. Every visitor sees the same warehouse and can inject the same operational failures.
+
+The backend includes a guard layer in `backend/app/guard.py`.
+
+| Guard | Documented Behaviour |
 |---|---|
-| Input limits | `TASK_BURST.count ≤ 30`, injections ≤ 10 min, What-if ≤ 8 injections / 10 min, Copilot question ≤ 500 chars, VLM frame ≤ 400 KB; task locations must exist, match the task type and never be a charger (`sim/rules.py`, mirrored in TS) |
-| Rate limit (per client IP, in-memory, GC'd) | mutations 20/min · Copilot & VLM 10/min · What-if 4/min · WebSocket messages 120/min → `429` / `RATE_LIMITED`. What-if runs one at a time — a second request gets `503` / `BUSY` immediately instead of queueing; multi-seed runs are capped at seeds × duration ≤ 9,000 ticks and report per-pair progress. Client IP is the last hop of `X-Forwarded-For` (`TWIN_TRUSTED_PROXIES`), so it cannot be spoofed |
-| Origin check | when `TWIN_CORS_ORIGINS` is set, WebSocket and POST must carry an allowed `Origin`. Production allows only `https://ware-twin.vercel.app`; Vercel previews are off unless you add a `TWIN_CORS_REGEX` pinned to your own scope slug (`TWIN_ALLOW_NO_ORIGIN=1` re-enables curl) |
-| Body size | REST 512 KB counted on the ASGI stream (chunked / forged `Content-Length` included), WebSocket message 64 KB (UTF-8 bytes) |
-| Health | `/api/health` returns `503` when the simulation task died or has not advanced for `TWIN_HEALTH_STALL_S` seconds, so Render restarts it |
+| Input Limits | Limits apply to task bursts, injections, What-if requests, Copilot questions and VLM frames. |
+| Rate Limits | Per-client-IP limits apply to mutations, Copilot, VLM, What-if requests and WebSocket messages. |
+| Origin Check | When `TWIN_CORS_ORIGINS` is configured, WebSocket and POST requests must carry an allowed Origin. |
+| Body Size | REST and WebSocket requests have configured body-size limits. |
+| Health Monitoring | `/api/health` reports unhealthy status if the simulation task stops or fails to advance within the configured interval. |
 
-Reads (`/api/state`, `/api/health`, …) are never limited. `TWIN_RATE_LIMIT=0` switches the limiter off for local development. The UI is built for desktop (best ≥ 1280 px, usable from 1024 px); narrower screens get a notice instead of an unreadable 0.25× layout, and the simulation is not started behind it. Audit history lives in SQLite on the instance and resets when the free-tier instance is replaced.
+Additional notes:
 
-## 📚 Data & acknowledgements
+- Read operations such as `/api/state` and `/api/health` are not rate-limited by the documented guard configuration.
+- `TWIN_RATE_LIMIT=0` disables the limiter for local development.
+- The interface is primarily designed for desktop screens.
+- Audit history is stored in SQLite and may reset when an ephemeral hosting instance is replaced.
 
-- The warehouse layout is **synthetic**, generated by `docs/layout/gen_layout.py`; no third-party map or open dataset is used.
-- Fonts: [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) via Google Fonts (SIL OFL 1.1).
-- Built with [Three.js](https://threejs.org) · [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) · [drei](https://github.com/pmndrs/drei) · [zustand](https://github.com/pmndrs/zustand) · [FastAPI](https://fastapi.tiangolo.com) · [Pydantic](https://docs.pydantic.dev) · [OpenAI Python SDK](https://github.com/openai/openai-python) — all MIT/BSD/Apache licensed.
-- The reference imagery used during design (NVIDIA Isaac Sim screenshots, AMR product photos) is not included in this repository.
+## 📚 Data and Acknowledgements
 
-## 📄 License
+- The warehouse layout is synthetic and generated by `docs/layout/gen_layout.py`.
+- No third-party map or open dataset is used.
+- Fonts include [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/).
+- The project uses [Three.js](https://threejs.org), [React Three Fiber](https://docs.pmnd.rs/react-three-fiber), [Drei](https://github.com/pmndrs/drei), [Zustand](https://github.com/pmndrs/zustand), [FastAPI](https://fastapi.tiangolo.com), [Pydantic](https://docs.pydantic.dev) and the [OpenAI Python SDK](https://github.com/openai/openai-python).
+- The original WareTwin repository and its original author, **Wayne Chou**, are acknowledged. This repository's maintenance and future modifications are documented separately.
 
-[MIT](LICENSE) © 2026 Wayne Chou
+---
+
+## 👨‍💻 Project Maintainer
+
+<div align="center">
+
+### Pavan M. R.
+
+**Software Development | AI Engineering | Full Stack Development**
+
+Repository maintenance, improvements and future modifications will be documented transparently as they are implemented.
+
+<br/>
+
+### Inspiration
+
+*"Dream, dream, dream. Dreams transform into thoughts and thoughts result in action."*
+
+**— Dr. A. P. J. Abdul Kalam**
+
+<br/>
+
+⭐ **If you find this project interesting, consider giving the repository a star!**
+
+<br/>
+
+**WareTwin — Building Smarter Warehouses Through Intelligent Simulation.**
+
+</div>
