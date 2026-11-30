@@ -230,7 +230,7 @@ cd backend
 python -m pytest -q
 ```
 
-The original project documentation reports 52 backend tests covering areas such as:
+The documented backend test suite covers 52 tests in areas such as:
 
 - PRNG parity
 - A* pathfinding
@@ -250,7 +250,7 @@ cd frontend
 npm test
 ```
 
-The original project documentation reports 32 frontend tests covering the TypeScript simulation engine.
+The documented frontend test suite covers 32 tests for the TypeScript simulation engine.
 
 Run the commands above to verify the current results in your local checkout.
 
@@ -320,7 +320,6 @@ Additional notes:
 - No third-party map or open dataset is used.
 - Fonts include [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/).
 - The project uses [Three.js](https://threejs.org), [React Three Fiber](https://docs.pmnd.rs/react-three-fiber), [Drei](https://github.com/pmndrs/drei), [Zustand](https://github.com/pmndrs/zustand), [FastAPI](https://fastapi.tiangolo.com), [Pydantic](https://docs.pydantic.dev) and the [OpenAI Python SDK](https://github.com/openai/openai-python).
-- The original WareTwin repository and its original author, **Wayne Chou**, are acknowledged. This repository's maintenance and future modifications are documented separately.
 
 ---
 
